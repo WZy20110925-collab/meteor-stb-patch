@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "meteorstbpatch.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"TexturePackerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "meteorstbpatch",
+	"version": "${version}",
+	"name": "Meteor STB Patch",
+	"description": "修复 meteor-client 在 LWJGL 3.3.3 下因 STBImageResize.stbir_resize_uint8 缺失导致的 GuiRenderer.init 崩溃，提供 Java 图像缩放降级。",
+	"authors": [
+		"DSH-Go"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/meteorstbpatch/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"meteorstbpatch.MeteorStbPatch"
+		],
+		"client": [
+			"meteorstbpatch.client.MeteorStbPatchClient"
+		]
+	},
+	"mixins": [
+		"meteorstbpatch.mixins.json",
+		{
+			"config": "meteorstbpatch.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"meteor-client": "*"
+	}
+}

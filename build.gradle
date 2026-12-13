@@ -32,7 +32,8 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// Patch depends on meteor-client to mixin into its TexturePacker class.
-	modImplementation "meteordevelopment:meteor-client:1.21.11-86"
+	// meteor-client is not published on Maven; use the local JAR in libs/.
+	modImplementation files(file("$projectDir/libs/meteor-client-1.21.11-86.jar"))
 }
 
 processResources {
